@@ -1,0 +1,34 @@
+# Keeps the site's GitHub Actions, npm packages and theme submodule up to date
+# with monthly pull requests.
+#
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 10
+    versioning-strategy: increase-if-necessary
+    allow:
+      - dependency-type: all
+    groups:
+      js-low-risk:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: monthly
